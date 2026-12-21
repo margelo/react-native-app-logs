@@ -1,14 +1,9 @@
 #import "AppLogs.h"
-
-#if __has_include("react_native_app_logs-Swift.h")
-#import "react_native_app_logs-Swift.h"
-#else
-#import <react_native_app_logs/react_native_app_logs-Swift.h>
-#endif
+#import "AppLogsStoreBridge.h"
 
 @implementation AppLogs {
     bool hasListeners;
-    OSLogStoreHelper *logStoreHelper;
+    AppLogsStoreBridge *logStoreHelper;
     NSTimer *logCheckTimer;
     NSDate *lastLogCheckTime;
     NSMutableDictionary<NSString *, NSNumber *> *filters;
@@ -21,7 +16,7 @@ RCT_EXPORT_MODULE()
   self = [super init];
 
   filters = [[NSMutableDictionary alloc] init];
-  logStoreHelper = [[OSLogStoreHelper alloc] initOnNewLogs: ^(NSArray<NSDictionary *> *logs) {
+  logStoreHelper = [[AppLogsStoreBridge alloc] initOnNewLogs: ^(NSArray<NSDictionary *> *logs) {
       for (NSString *filter in self->filters) {
           NSPredicate *predicate = [NSPredicate predicateWithFormat:@"message CONTAINS[c] %@", filter];
           NSArray *filteredLogs = [logs filteredArrayUsingPredicate:predicate];

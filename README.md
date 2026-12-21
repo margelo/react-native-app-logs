@@ -16,6 +16,12 @@ Access native logs from JS code
 npm install react-native-app-logs
 ```
 
+### Swift Package Manager (iOS)
+
+The package ships a `Package.swift`, so apps that use React Native's Swift Package Manager integration (tested on React Native 0.88.1) link it without CocoaPods.
+
+The Swift package covers the main app only. A `NotificationServiceExtension` still gets the `AppLogs` helper from the `AppLogs` pod, see [below](#intercept-logs-from-notificationserviceextension).
+
 ## Usage
 
 ### Basic usage
